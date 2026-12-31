@@ -1,0 +1,147 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>Student Hub | ئیبراهیم</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--panel2:#211e17;--gold:#d4af37;--gold2:#f5d77a;--text:#faf8f0;--muted:#aaa493;--line:#38301d;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Arabic',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}
+.sidebar{width:250px;position:fixed;right:0;top:0;height:100vh;background:#101010;border-left:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:5;overflow:auto}
+.brand{font-weight:800;font-size:22px;margin:4px 10px 30px}.brand span{color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400}
+.nav-label{color:var(--muted);font-size:10px;margin:12px 12px 7px}.nav{padding:11px 13px;border-radius:11px;color:#c4bdad;cursor:pointer;margin:3px 0;display:flex;gap:10px;align-items:center;font-size:13px}.nav:hover,.nav.active{background:#d4af3720;color:var(--gold2);border-right:3px solid var(--gold)}
+.side-foot{margin-top:auto;text-align:center;background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:13px;color:var(--muted);font-size:11px}.side-foot strong{display:block;color:var(--gold2);font-size:15px}
+main{margin-right:250px;width:calc(100% - 250px);padding:25px;max-width:1500px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:12px}.topbar h1{font-size:23px;margin:0}.topbar p{font-size:12px;color:var(--muted);margin:5px 0 0}.avatar{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8c6a16,var(--gold2));color:#17130a;display:grid;place-items:center;font-weight:800}
+.page{display:none}.page.active{display:block}.welcome{padding:24px;border-radius:18px;background:linear-gradient(115deg,#2a220f,#5b4516,#17140d);border:1px solid #6b531e;margin-bottom:17px}.welcome h2{margin:0 0 7px;font-size:21px}.welcome p{margin:0;color:#e0d4b2;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}.card{background:var(--panel);border:1px solid #302919;border-radius:16px;padding:17px;min-width:0}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:26px;font-weight:800;margin-top:5px}.stat-icon{font-size:20px;margin-bottom:9px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.section-head h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:11px}.gold{color:var(--gold2)}.btn{background:linear-gradient(120deg,#b8860b,#f5d77a);color:#17120a;padding:10px 15px;border-radius:10px;font-weight:700;font-size:12px}.btn2{background:#29251b;color:var(--gold2);border:1px solid #59471f;padding:9px 13px;border-radius:9px;font-size:12px}.danger{background:#fb71851b;color:var(--red);padding:7px 9px;border-radius:8px;font-size:11px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{background:#202020;border:1px solid #403722;color:var(--text);padding:10px 12px;border-radius:9px;outline:none;min-width:0}.field:focus{border-color:var(--gold)}.field.full{width:100%}.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.form .field{flex:1}.form textarea{width:100%;min-height:80px;resize:vertical}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #2c281f}.item:last-child{border-bottom:0}.item-main{flex:1;min-width:0}.item-main strong{font-size:12px}.item-main small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.check{accent-color:var(--gold);width:17px;height:17px}.done strong{text-decoration:line-through;color:var(--muted)}
+.progress{height:8px;background:#302b20;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#a77c13,#f5d77a);width:0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:12px 9px;border-bottom:1px solid #302b20;white-space:nowrap}th{color:var(--muted);font-weight:500}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}.badge{background:#d4af3720;color:var(--gold2);padding:4px 8px;border-radius:20px;font-size:10px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.subject-tile{background:#1c1a15;border:1px solid #39301d;padding:14px;border-radius:12px}
+.timer{text-align:center;padding:25px}.clock{font-size:65px;font-weight:800;color:var(--gold2);margin:20px 0;font-variant-numeric:tabular-nums}.timer-mode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.note{background:#1d1b16;border:1px solid #39301d;border-radius:12px;padding:13px;margin:8px 0}.note p{font-size:12px;white-space:pre-wrap;line-height:1.8;margin:8px 0}.note small{color:var(--muted)}
+.exam-box{display:flex;gap:12px;flex-wrap:wrap}.exam-box .card{flex:1;min-width:180px}.countdown{font-size:25px;color:var(--gold2);font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{width:64px;padding:15px 6px}.brand{font-size:0;text-align:center;margin:5px 0 25px}.brand span{font-size:17px}.brand small,.nav-label,.nav span,.side-foot{display:none}.nav{justify-content:center;padding:13px 3px;font-size:18px}main{margin-right:64px;width:calc(100% - 64px);padding:14px 10px}.topbar h1{font-size:17px}.welcome{padding:18px}.welcome h2{font-size:17px}.stats{gap:8px}.card{padding:13px}.stat-value{font-size:21px}.clock{font-size:49px}.form .field{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">STUDENT<span>HUB</span><small>یارمەتیدەری خوێندکار</small></div>
+ <div class="nav-label">سەرەکی</div>
+ <div class="nav active" data-page="home">🏠 <span>داشبۆرد</span></div>
+ <div class="nav" data-page="tasks">📋 <span>تاسکەکان</span></div>
+ <div class="nav" data-page="schedule">📅 <span>خشتەی هەفتانە</span></div>
+ <div class="nav" data-page="exams">⏳ <span>کاتی ئیمتیحان</span></div>
+ <div class="nav" data-page="grades">📊 <span>نمرەکان</span></div>
+ <div class="nav" data-page="notes">📝 <span>دەفتەری تێبینی</span></div>
+ <div class="nav" data-page="library">📚 <span>کتێبخانەی فایل</span></div>
+ <div class="nav" data-page="focus">🎯 <span>Focus Mode</span></div>
+ <div class="nav" data-page="ai">✨ <span>یاریدەدەری خوێندن</span></div>
+ <div class="nav" data-page="rewards">🏆 <span>خاڵ و خەڵات</span></div>
+ <div class="nav" data-page="settings">🔔 <span>ئاگادارکردنەوە</span></div>
+ <div class="side-foot">دروستکراوە لەلایەن<strong>ئیبراهیم 👨🏻‍💻</strong><small>STUDENT HUB © 2026</small></div>
+</aside>
+<main>
+<header class="topbar"><div><h1 id="pageTitle">بەخێربێیت 👋</h1><p id="today"></p></div><div class="avatar">I</div></header>
+
+<section id="home" class="page active">
+ <div class="welcome"><h2>بەخێربێیت بۆ Student Hub ✨</h2><p>پلانی خوێندنت ڕێکبخە، پێشکەوتنت ببینە و بەرەو سەرکەوتن هەنگاو بنێ.</p></div>
+ <div class="stats">
+  <div class="card"><div class="stat-icon">📋</div><div class="stat-label">کۆی تاسکەکان</div><div class="stat-value" id="statTasks">0</div></div>
+  <div class="card"><div class="stat-icon">✅</div><div class="stat-label">تەواوکراوەکان</div><div class="stat-value" id="statDone">0</div></div>
+  <div class="card"><div class="stat-icon">📈</div><div class="stat-label">ڕێژەی تەواوکردن</div><div class="stat-value" id="statPercent">0%</div></div>
+  <div class="card"><div class="stat-icon">🏆</div><div class="stat-label">خاڵەکانت</div><div class="stat-value" id="statPoints">0</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="section-head"><h3>📌 تاسکە نزیکەکان</h3><button class="btn2" data-go="tasks">بینینی هەموو</button></div><div id="homeTasks"></div></div>
+  <div class="card"><div class="section-head"><h3>🎯 پێشکەوتنی گشتی</h3><span class="badge">Student Hub</span></div><div class="stat-value gold" id="homePercent">0%</div><div class="progress"><div id="homeBar"></div></div><p class="muted">هەر تاسکێک کە تەواوی دەکەیت، ١٠ خاڵ وەردەگریت.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="section-head"><h3>⏳ نزیکترین ئیمتیحان</h3><button class="btn2" data-go="exams">زیادکردنی ئیمتیحان</button></div><div id="homeExam" class="muted">هێشتا ئیمتیحانێک تۆمار نەکراوە.</div></div>
+</section>
+
+<section id="tasks" class="page"><div class="card"><div class="section-head"><h3>📋 تاسکەکانم</h3><span class="muted">تەواوکردنی تاسک = ١٠ خاڵ</span></div><div class="form"><input class="field" id="taskName" placeholder="ناوی تاسک..."><input class="field" id="taskDue" type="date"><button class="btn" id="addTask">+ زیادکردن</button></div><div id="taskList"></div></div></section>
+
+<section id="schedule" class="page"><div class="card"><div class="section-head"><h3>📅 خشتەی خوێندنی هەفتانە</h3><span class="muted">وانە و کاتی خوێندن زیاد بکە</span></div><div class="form"><select class="field" id="schDay"><option>شەممە</option><option>یەکشەممە</option><option>دووشەممە</option><option>سێشەممە</option><option>چوارشەممە</option><option>پێنجشەممە</option><option>هەینی</option></select><input class="field" id="schSubject" placeholder="ناوی وانە"><input class="field" id="schTime" type="time"><button class="btn" id="addSchedule">+ زیادکردن</button></div><div class="table-wrap"><table><thead><tr><th>ڕۆژ</th><th>وانە</th><th>کات</th><th>کردار</th></tr></thead><tbody id="scheduleList"></tbody></table></div></div></section>
+
+<section id="exams" class="page"><div class="card"><div class="section-head"><h3>⏳ ژمێریاری کاتی ئیمتیحان</h3><span class="muted">بەرواری ئیمتیحانت لێرە تۆمار بکە</span></div><div class="form"><input class="field" id="examName" placeholder="ناوی ئیمتیحان / وانە"><input class="field" id="examDate" type="date"><button class="btn" id="addExam">+ زیادکردن</button></div><div id="examList" class="exam-box"></div></div></section>
+
+<section id="grades" class="page"><div class="card"><div class="section-head"><h3>📊 سیستەمی نمرەکان</h3><span class="muted">ناوەندی نمرەکانت هەژمار دەکات</span></div><div class="form"><input class="field" id="gradeSubject" placeholder="ناوی وانە"><input class="field" id="gradeValue" type="number" min="0" max="100" placeholder="نمرە لە ١٠٠"><button class="btn" id="addGrade">+ تۆمارکردن</button></div><div class="card" style="margin-bottom:12px"><div class="stat-label">ناوەندی نمرەکان</div><div class="stat-value gold" id="gradeAverage">—</div></div><div id="gradeList"></div></div></section>
+
+<section id="notes" class="page"><div class="card"><div class="section-head"><h3>📝 دەفتەری تێبینی</h3><span class="muted">تێبینییە گرنگەکانت بپارێزە</span></div><div class="form"><input class="field" id="noteTitle" placeholder="سەردێڕ"><textarea class="field" id="noteBody" placeholder="تێبینییەکەت بنووسە..."></textarea><button class="btn" id="addNote">+ پاشەکەوتکردن</button></div><div id="noteList"></div></div></section>
+
+<section id="library" class="page"><div class="card"><div class="section-head"><h3>📚 کتێبخانەی PDF و فایل</h3><span class="muted">فایلەکان لەسەر ئەم ئامێرە هەڵدەگیرێن</span></div><div class="form"><input class="field" id="fileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.txt"><button class="btn" id="addFile">+ زیادکردنی فایل</button></div><div id="fileList"></div><p class="muted">تێبینی: لەم وەشانەدا فایلەکان لەسەر هەمان ئامێر دەهێڵدرێنەوە؛ بۆ هاوبەشبوون لە مۆبایل و لاپتۆپ پێویستە دواتر Firebase Storage زیاد بکرێت.</p></div></section>
+
+<section id="focus" class="page"><div class="card timer"><h3>🎯 Focus Mode</h3><p class="muted">٢٥ خولەک خوێندن، ٥ خولەک پشوودان</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn2" id="focus25">٢٥ خولەک</button><button class="btn2" id="focus5">٥ خولەک پشوودان</button></div><div class="clock" id="focusClock">25:00</div><div class="timer-mode"><button class="btn" id="focusStart">▶ دەستپێکردن</button><button class="btn2" id="focusPause">⏸ ڕاگرتن</button><button class="btn2" id="focusReset">↻ نوێکردنەوە</button></div><p class="muted" id="focusStatus" style="margin-top:15px">ئامادەی خوێندنیت؟</p></div></section>
+
+<section id="ai" class="page"><div class="card"><div class="section-head"><h3>✨ یاریدەدەری خوێندن</h3><span class="badge">یارمەتیی بنەڕەتی</span></div><p class="muted" style="line-height:2">بابەتێک بنووسە و یاریدەدەری خوێندن بۆت ڕێکخستنی پرسیار و پلانی خوێندن ئامادە دەکات. ئەم وەشانە AI ـی ئۆنلاین نییە؛ بۆ AI ڕاستەقینە دواتر پێویستمان بە API و سێرڤەری پارێزراوە.</p><div class="form"><textarea class="field" id="aiTopic" placeholder="بۆ نموونە: جەبر، فیزیا، زیندەزانی..."></textarea><button class="btn" id="aiHelp">یارمەتیم بدە ✨</button></div><div id="aiAnswer" class="note muted">وەڵامەکەت لێرە دەردەکەوێت.</div></div></section>
+
+<section id="rewards" class="page"><div class="card"><div class="section-head"><h3>🏆 خاڵ و خەڵات</h3><span class="badge">هاندانی خوێندن</span></div><div class="stat-value gold" id="rewardPoints">0 خاڵ</div><div class="progress"><div id="rewardBar"></div></div><p class="muted">هەر ١٠٠ خاڵ = یەک ئاستی نوێ. بە تەواوکردنی تاسک خاڵ کۆبکەرەوە.</p><div class="subject-grid" style="margin-top:15px"><div class="subject-tile">🥉<br><strong>دەستپێکەر</strong><small class="muted">٠ خاڵ</small></div><div class="subject-tile">🥈<br><strong>خوێندکاری چالاک</strong><small class="muted">١٠٠ خاڵ</small></div><div class="subject-tile">🥇<br><strong>خوێندکاری بەهێز</strong><small class="muted">٣٠٠ خاڵ</small></div><div class="subject-tile">👑<br><strong>پاڵەوان</strong><small class="muted">٥٠٠ خاڵ</small></div></div></div></section>
+
+<section id="settings" class="page"><div class="card"><div class="section-head"><h3>🔔 ئاگادارکردنەوەکان</h3></div><p class="muted" style="line-height:2">ڕێگە بدە بە وێبگەڕەکە ئاگادارکردنەوە بنێرێت. ئەم تایبەتمەندییە لە هەندێک وێبگەڕدا تەنها لە HTTPS یان localhost کار دەکات.</p><button class="btn" id="enableNotifications">چالاککردنی ئاگادارکردنەوە</button><p id="notificationStatus" class="muted" style="margin-top:12px">هێشتا داواکاری مۆڵەت نەکراوە.</p><hr style="border-color:#302b20;margin:20px 0"><h3>پاراستنی زانیاری</h3><p class="muted" style="line-height:2">ئەم وەشانە زانیارییەکان لە localStorage ـی هەمان وێبگەڕدا دەپارێزێت. بۆ ئەوەی هەر قوتابییەک لە هەر ئامێرێک هەژماری تایبەتی خۆی هەبێت، قۆناغی دواتر Firebase Authentication و Firestore و Storage زیاد دەکەین.</p></div></section>
+
+<footer>دروستکراوە لەلایەن <strong class="gold">ئیبراهیم</strong> 💛<br>STUDENT HUB © 2026</footer>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('sh_'+k))??d}catch{return d}};
+let data={tasks:read('tasks'),schedule:read('schedule'),exams:read('exams'),grades:read('grades'),notes:read('notes'),files:read('files'),points:Number(localStorage.getItem('sh_points')||0)};
+function save(k){localStorage.setItem('sh_'+k,JSON.stringify(data[k]));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const pageTitles={home:'بەخێربێیت 👋',tasks:'تاسکەکانم 📋',schedule:'خشتەی خوێندنی هەفتانە 📅',exams:'ژمێریاری کاتی ئیمتیحان ⏳',grades:'سیستەمی نمرەکان 📊',notes:'دەفتەری تێبینی 📝',library:'کتێبخانەی فایل 📚',focus:'Focus Mode 🎯',ai:'یاریدەدەری خوێندن ✨',rewards:'خاڵ و خەڵات 🏆',settings:'ئاگادارکردنەوە 🔔'};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('pageTitle').textContent=pageTitles[id]}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>go(n.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('today').textContent=new Intl.DateTimeFormat('ku',{dateStyle:'full'}).format(new Date());
+function addTask(){let name=$('taskName').value.trim();if(!name)return alert('ناوی تاسک بنووسە.');data.tasks.unshift({id:Date.now(),name,due:$('taskDue').value,done:false});$('taskName').value='';save('tasks')}
+$('addTask').onclick=addTask;
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;if(t.done){data.points+=10;localStorage.setItem('sh_points',data.points)}else{data.points=Math.max(0,data.points-10);localStorage.setItem('sh_points',data.points)}save('tasks')}
+function removeItem(key,id){data[key]=data[key].filter(x=>x.id!==id);save(key)}
+function taskHtml(t){return `<div class="item ${t.done?'done':''}"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="item-main"><strong>${esc(t.name)}</strong><small>${t.due?'بەروار: '+esc(t.due):'بێ بەروار'}</small></div><button class="danger" onclick="removeItem('tasks',${t.id})">سڕینەوە</button></div>`}
+$('addSchedule').onclick=()=>{let subject=$('schSubject').value.trim(),day=$('schDay').value,time=$('schTime').value;if(!subject||!time)return alert('وانە و کات دیاری بکە.');data.schedule.push({id:Date.now(),day,subject,time});$('schSubject').value='';save('schedule')};
+$('addExam').onclick=()=>{let name=$('examName').value.trim(),date=$('examDate').value;if(!name||!date)return alert('ناو و بەرواری ئیمتیحان پڕبکەرەوە.');data.exams.push({id:Date.now(),name,date});$('examName').value='';save('exams')};
+$('addGrade').onclick=()=>{let subject=$('gradeSubject').value.trim(),v=Number($('gradeValue').value);if(!subject||$('gradeValue').value===''||v<0||v>100)return alert('ناوی وانە و نمرەیەکی لە ٠ تا ١٠٠ بنووسە.');data.grades.push({id:Date.now(),subject,value:v});$('gradeSubject').value='';$('gradeValue').value='';save('grades')};
+$('addNote').onclick=()=>{let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body)return alert('سەردێڕ و ناوەڕۆکی تێبینی بنووسە.');data.notes.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString()});$('noteTitle').value='';$('noteBody').value='';save('notes')};
+$('addFile').onclick=()=>{let f=$('fileInput').files[0];if(!f)return alert('سەرەتا فایلێک هەڵبژێرە.');data.files.push({id:Date.now(),name:f.name,size:f.size,type:f.type||'فایل'});$('fileInput').value='';save('files');alert('ناوی فایلەکە تۆمارکرا. بۆ هەڵگرتنی خودی فایل لە ئامێرەکانی تر، دواتر Firebase Storage زیاد دەکەین.')};
+function daysLeft(date){let a=new Date();a.setHours(0,0,0,0);let b=new Date(date+'T00:00:00');return Math.ceil((b-a)/86400000)}
+function render(){
+ let done=data.tasks.filter(t=>t.done).length,pct=data.tasks.length?Math.round(done/data.tasks.length*100):0;
+ $('statTasks').textContent=data.tasks.length;$('statDone').textContent=done;$('statPercent').textContent=pct+'%';$('statPoints').textContent=data.points;
+ $('homePercent').textContent=pct+'%';$('homeBar').style.width=pct+'%';$('homeTasks').innerHTML=data.tasks.length?data.tasks.slice(0,5).map(taskHtml).join(''):'<div class="empty">هێشتا تاسکێک زیاد نەکراوە.</div>';
+ $('taskList').innerHTML=data.tasks.length?data.tasks.map(taskHtml).join(''):'<div class="empty">هیچ تاسکێک نییە.</div>';
+ $('scheduleList').innerHTML=data.schedule.length?data.schedule.map(s=>`<tr><td>${esc(s.day)}</td><td>${esc(s.subject)}</td><td>${esc(s.time)}</td><td><button class="danger" onclick="removeItem('schedule',${s.id})">سڕینەوە</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">خشتەکەت بەتاڵە.</td></tr>';
+ $('examList').innerHTML=data.exams.length?data.exams.map(e=>{let d=daysLeft(e.date);return `<div class="card"><strong>${esc(e.name)}</strong><div class="countdown">${d<0?'تێپەڕیوە':d===0?'ئەمڕۆ':d+' ڕۆژ'}</div><small class="muted">${esc(e.date)}</small><br><button class="danger" style="margin-top:10px" onclick="removeItem('exams',${e.id})">سڕینەوە</button></div>`}).join(''):'<div class="empty">ئیمتیحانێک زیاد بکە.</div>';
+ let next=[...data.exams].filter(e=>daysLeft(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];$('homeExam').textContent=next?next.name+' — '+(daysLeft(next.date)===0?'ئەمڕۆ':daysLeft(next.date)+' ڕۆژ ماوە'):'هێشتا ئیمتیحانێکی داهاتوو نییە.';
+ let avg=data.grades.length?(data.grades.reduce((a,b)=>a+b.value,0)/data.grades.length).toFixed(1):'—';$('gradeAverage').textContent=avg==='—'?avg:avg+' / 100';
+ $('gradeList').innerHTML=data.grades.length?data.grades.map(g=>`<div class="item"><div class="item-main"><strong>${esc(g.subject)}</strong><small>نمرە: ${g.value} / 100</small></div><button class="danger" onclick="removeItem('grades',${g.id})">سڕینەوە</button></div>`).join(''):'<div class="empty">نمرەیەک تۆمار نەکراوە.</div>';
+ $('noteList').innerHTML=data.notes.length?data.notes.map(n=>`<div class="note"><div class="section-head"><strong>${esc(n.title)}</strong><button class="danger" onclick="removeItem('notes',${n.id})">سڕینەوە</button></div><p>${esc(n.body)}</p><small>${esc(n.date)}</small></div>`).join(''):'<div class="empty">تێبینییەک زیاد بکە.</div>';
+ $('fileList').innerHTML=data.files.length?data.files.map(f=>`<div class="item"><div class="item-main"><strong>📄 ${esc(f.name)}</strong><small>${(f.size/1024).toFixed(1)} KB</small></div><button class="danger" onclick="removeItem('files',${f.id})">سڕینەوە</button></div>`).join(''):'<div class="empty">هێشتا فایلێک زیاد نەکراوە.</div>';
+ $('rewardPoints').textContent=data.points+' خاڵ';$('rewardBar').style.width=(data.points%100)+'%';$('statPoints').textContent=data.points;
+}
+$('aiHelp').onclick=()=>{let topic=$('aiTopic').value.trim();if(!topic)return alert('بابەتێک بنووسە.');$('aiAnswer').innerHTML=`<strong class="gold">پلانی خوێندن بۆ: ${esc(topic)}</strong><p>١. سەرەتا بابەتەکە بە وردی بخوێنەوە.<br>٢. ٥ خاڵی گرنگی لێ دەربهێنە.<br>٣. ٥ پرسیاری خۆت لەسەر بابەتەکە دروست بکە.<br>٤. بەبێ سەیرکردنی کتێب وەڵامیان بدەوە.<br>٥. ئەو خاڵانەی تێیاندا هەڵەت کردووە دووبارە بخوێنەوە.<br><br><span class="muted">ئەمە پلانی یارمەتیدەرە، نەک وەڵامی AI ـی ئۆنلاین.</span></p>`};
+let remaining=25*60,timer=null;
+function clock(){let m=Math.floor(remaining/60),s=remaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function stopTimer(){clearInterval(timer);timer=null}
+$('focus25').onclick=()=>{stopTimer();remaining=25*60;clock();$('focusStatus').textContent='کاتی خوێندن: ٢٥ خولەک'};
+$('focus5').onclick=()=>{stopTimer();remaining=5*60;clock();$('focusStatus').textContent='کاتی پشوودان: ٥ خولەک'};
+$('focusStart').onclick=()=>{if(timer)return;timer=setInterval(()=>{if(remaining>0){remaining--;clock()}else{stopTimer();$('focusStatus').textContent='کاتەکە تەواو بوو! پشوویەک بدە 🎉';notify('Student Hub','کاتی خوێندن/پشووت تەواو بوو.')}},1000)};
+$('focusPause').onclick=()=>{stopTimer();$('focusStatus').textContent='کاتژمێر ڕاگیرا.'};
+$('focusReset').onclick=()=>{stopTimer();remaining=25*60;clock();$('focusStatus').textContent='ئامادەی خوێندنیت؟'};
+function notify(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body})}
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){$('notificationStatus').textContent='ئەم وێبگەڕە ئاگادارکردنەوە پشتگیری ناکات.';return}let p=await Notification.requestPermission();$('notificationStatus').textContent=p==='granted'?'ئاگادارکردنەوە چالاک کرا.':'مۆڵەت نەدرا.';if(p==='granted')notify('Student Hub','ئاگادارکردنەوەکان چالاکن!')};
+render();clock();
+</script>
+</body>
+</html>'''
+path = Path("/mnt/data/student_hub_gold.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size:,} bytes)")
